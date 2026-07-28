@@ -1,9 +1,19 @@
-<div id="vscodium-logo" align="center">
+<div id="frederic-logo" align="center">
     <br />
-    <img src="./icons/stable/codium_cnl.svg" alt="VSCodium Logo" width="200"/>
-    <h1>VSCodium</h1>
-    <h3>Free/Libre Open Source Software Binaries of Visual Studio Code</h3>
+    <img src="./branding/source/frederic-app-icon.svg" alt="Frederic Logo" width="200"/>
+    <h1>Frederic</h1>
+    <h3>A Frederic-branded macOS build based on VSCodium</h3>
 </div>
+
+> Frederic retains VSCodium's licensing and attribution. The upstream
+> documentation follows below.
+
+![Frederic home on macOS](./branding/previews/frederic-home-macos.png)
+
+### Upstream VSCodium
+
+The badges, downloads, and installation instructions below describe upstream
+VSCodium, not a published Frederic release.
 
 <div id="badges" align="center">
 
@@ -15,7 +25,9 @@
 
 </div>
 
-**This is not a fork. This is a repository of scripts to automatically build [Microsoft's `vscode` repository](https://github.com/microsoft/vscode) into freely-licensed binaries with a community-driven default configuration.**
+**Frederic is a branded fork of VSCodium's repository of scripts for building
+[Microsoft's `vscode` repository](https://github.com/microsoft/vscode) into
+freely licensed binaries with a community-driven default configuration.**
 
 ## Table of Contents
 

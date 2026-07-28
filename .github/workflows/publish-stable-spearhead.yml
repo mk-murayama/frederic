@@ -14,9 +14,10 @@ on:
         description: Disable dispatch
 
 env:
-  APP_NAME: VSCodium
+  APP_NAME: Frederic
   ASSETS_REPOSITORY: ${{ github.repository }}
-  BINARY_NAME: codium
+  BINARY_NAME: frederic
+  DISABLE_UPDATE: yes
   GH_REPO_PATH: ${{ github.repository }}
   ORG_NAME: ${{ github.repository_owner }}
   OS_NAME: osx

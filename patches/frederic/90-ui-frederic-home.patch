@@ -1,0 +1,77 @@
+diff --git a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
+index 6f09f86c..3271f9f9 100644
+--- a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
++++ b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
+@@ -317,7 +317,7 @@ configurationRegistry.registerConfiguration({
+ 		'workbench.welcomePage.extraAnnouncements': {
+ 			scope: ConfigurationScope.MACHINE,
+ 			type: 'boolean',
+-			default: true,
++			default: false,
+ 			description: localize('workbench.welcomePage.extraAnnouncements', "When enabled, the get started page loads additional announcements from !!APP_NAME!!'s repository."),
+ 			tags: ['usesOnlineServices']
+ 		},
+diff --git a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts
+index 1dfea59f..b53a1177 100644
+--- a/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts
++++ b/src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts
+@@ -930,8 +930,7 @@ export class GettingStartedPage extends EditorPane {
+ 		}));
+ 
+ 		const header = $('.header', {},
+-			$('h1.product-name.caption', {}, this.productService.nameLong),
+-			$('p.subtitle.description', {}, localize({ key: 'gettingStarted.editingEvolved', comment: ['Shown as subtitle on the Welcome page.'] }, "Editing evolved"))
++			$('h1.product-name.caption.frederic-wordmark', {}, 'frederic')
+ 		);
+ 
+ 		const leftColumn = $('.categories-column.categories-column-left', {},);
+diff --git a/src/vs/workbench/contrib/welcomeGettingStarted/browser/media/gettingStarted.css b/src/vs/workbench/contrib/welcomeGettingStarted/browser/media/gettingStarted.css
+index 71733ede..4bf9fe32 100644
+--- a/src/vs/workbench/contrib/welcomeGettingStarted/browser/media/gettingStarted.css
++++ b/src/vs/workbench/contrib/welcomeGettingStarted/browser/media/gettingStarted.css
+@@ -60,6 +60,32 @@
+ 	display: block;
+ }
+ 
++.monaco-workbench .part.editor > .content .gettingStartedContainer .gettingStartedSlideCategories > .gettingStartedCategoriesContainer > .header {
++	justify-self: center;
++	padding-bottom: 24px;
++	text-align: center;
++}
++
++.monaco-workbench .part.editor > .content .gettingStartedContainer .frederic-wordmark {
++	color: #237BFF;
++	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
++	font-size: 44px;
++	font-weight: 600;
++	letter-spacing: -0.04em;
++	line-height: 1;
++	padding: 0;
++	transform: translateX(-0.02em);
++}
++
++.monaco-workbench.hc-black .part.editor > .content .gettingStartedContainer .frederic-wordmark,
++.monaco-workbench.hc-light .part.editor > .content .gettingStartedContainer .frederic-wordmark {
++	color: var(--vscode-foreground);
++}
++
++.monaco-workbench .part.editor > .content .gettingStartedContainer .announcements:has(.empty-recent) {
++	display: none;
++}
++
+ .monaco-workbench.hc-black .part.editor > .content .gettingStartedContainer .subtitle,
+ .monaco-workbench.hc-light .part.editor > .content .gettingStartedContainer .subtitle {
+ 	font-weight: 200;
+diff --git a/src/vs/workbench/services/themes/common/themeConfiguration.ts b/src/vs/workbench/services/themes/common/themeConfiguration.ts
+index 34902a14..00982ecb 100644
+--- a/src/vs/workbench/services/themes/common/themeConfiguration.ts
++++ b/src/vs/workbench/services/themes/common/themeConfiguration.ts
+@@ -34,7 +34,7 @@ export const COLOR_THEME_CONFIGURATION_SETTINGS_TAG = 'colorThemeConfiguration';
+ const colorThemeSettingSchema: IConfigurationPropertySchema = {
+ 	type: 'string',
+ 	markdownDescription: nls.localize({ key: 'colorTheme', comment: ['{0} will become a link to another setting.'] }, "Specifies the color theme used in the workbench when {0} is not enabled.", formatSettingAsLink(ThemeSettings.DETECT_COLOR_SCHEME)),
+-	default: isWeb ? ThemeSettingDefaults.COLOR_THEME_LIGHT : ThemeSettingDefaults.COLOR_THEME_DARK,
++	default: ThemeSettingDefaults.COLOR_THEME_LIGHT,
+ 	tags: [COLOR_THEME_CONFIGURATION_SETTINGS_TAG],
+ 	enum: colorThemeSettingEnum,
+ 	enumDescriptions: colorThemeSettingEnumDescriptions,

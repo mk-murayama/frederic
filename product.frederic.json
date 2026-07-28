@@ -1,0 +1,14 @@
+{
+  "nameShort": "Frederic",
+  "nameLong": "Frederic",
+  "applicationName": "frederic",
+  "dataFolderName": ".frederic",
+  "sharedDataFolderName": ".frederic-shared",
+  "urlProtocol": "frederic",
+  "serverApplicationName": "frederic-server",
+  "serverDataFolderName": ".frederic-server",
+  "tunnelApplicationName": "frederic-tunnel",
+  "darwinBundleIdentifier": "io.github.mk-murayama.frederic",
+  "reportIssueUrl": "https://github.com/mk-murayama/frederic/issues/new",
+  "requestFeatureUrl": "https://github.com/mk-murayama/frederic/issues/new"
+}

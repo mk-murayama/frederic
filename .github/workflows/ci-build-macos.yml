@@ -22,11 +22,13 @@ on:
       - "**/*.md"
 
 env:
-  APP_NAME: VSCodium
-  BINARY_NAME: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'codium-insiders' || 'codium' }}
-  GH_REPO_PATH: ${{ github.repository }}
+  APP_NAME: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'VSCodium' || 'Frederic' }}
+  ASSETS_REPOSITORY: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'VSCodium/vscodium-insiders' || github.repository }}
+  BINARY_NAME: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'codium-insiders' || 'frederic' }}
+  DISABLE_UPDATE: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'no' || 'yes' }}
+  GH_REPO_PATH: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'VSCodium/vscodium' || github.repository }}
   GITHUB_BRANCH: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.event.head }}
-  ORG_NAME: ${{ github.repository_owner }}
+  ORG_NAME: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'VSCodium' || github.repository_owner }}
   OS_NAME: osx
   VSCODE_QUALITY: ${{ (github.ref == 'refs/heads/insider' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'insider')) && 'insider' || 'stable' }}
 
@@ -70,6 +72,9 @@ jobs:
 
       - name: Clone VSCode repo
         run: . get_repo.sh
+
+      - name: Validate Frederic branding
+        run: ./validate_frederic_branding.sh
 
       - name: Build
         env:

@@ -9,6 +9,7 @@ export APP_NAME="VSCodium"
 export ASSETS_REPOSITORY="VSCodium/vscodium"
 export BINARY_NAME="codium"
 export CI_BUILD="no"
+export DISABLE_UPDATE="no"
 export GH_REPO_PATH="VSCodium/vscodium"
 export ORG_NAME="VSCodium"
 export SHOULD_BUILD="yes"
@@ -22,8 +23,12 @@ export VSCODE_SKIP_NODE_VERSION_CHECK="yes"
 while getopts ":ilops" opt; do
   case "$opt" in
     i)
+      export APP_NAME="VSCodium"
       export ASSETS_REPOSITORY="VSCodium/vscodium-insiders"
       export BINARY_NAME="codium-insiders"
+      export DISABLE_UPDATE="no"
+      export GH_REPO_PATH="VSCodium/vscodium"
+      export ORG_NAME="VSCodium"
       export VSCODE_QUALITY="insider"
       ;;
     l)
@@ -54,6 +59,15 @@ case "${OSTYPE}" in
     export OS_NAME="linux"
     ;;
 esac
+
+if [[ "${OS_NAME}" == "osx" && "${VSCODE_QUALITY}" == "stable" ]]; then
+  export APP_NAME="Frederic"
+  export ASSETS_REPOSITORY="mk-murayama/frederic"
+  export BINARY_NAME="frederic"
+  export DISABLE_UPDATE="yes"
+  export GH_REPO_PATH="mk-murayama/frederic"
+  export ORG_NAME="mk-murayama"
+fi
 
 UNAME_ARCH=$( uname -m )
 

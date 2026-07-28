@@ -9,6 +9,10 @@ else
   cp -rp src/stable/* vscode/
 fi
 
+if [[ "${OS_NAME}" == "osx" && "${VSCODE_QUALITY}" == "stable" && "${APP_NAME}" == "Frederic" ]]; then
+  cp -rp src/frederic/* vscode/
+fi
+
 cp -f LICENSE vscode/LICENSE.txt
 
 cd vscode || { echo "'vscode' dir not found"; exit 1; }
@@ -30,6 +34,14 @@ setpath_json() {
   local jsonTmp
   { set +x; } 2>/dev/null
   jsonTmp=$( jq --argjson 'value' "${3}" "setpath(path(.${2}); \$value)" "${1}.json" )
+  echo "${jsonTmp}" > "${1}.json"
+  set -x
+}
+
+deletepath() {
+  local jsonTmp
+  { set +x; } 2>/dev/null
+  jsonTmp=$( jq "del(.${2})" "${1}.json" )
   echo "${jsonTmp}" > "${1}.json"
   set -x
 }
@@ -126,6 +138,16 @@ setpath_json "product" "tunnelApplicationConfig" '{}'
 jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.json )
 echo "${jsonTmp}" > product.json && unset jsonTmp
 
+if [[ "${OS_NAME}" == "osx" && "${VSCODE_QUALITY}" == "stable" && "${APP_NAME}" == "Frederic" ]]; then
+  jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.frederic.json )
+  echo "${jsonTmp}" > product.json && unset jsonTmp
+fi
+
+if [[ "${DISABLE_UPDATE}" == "yes" ]]; then
+  deletepath "product" "updateUrl"
+  deletepath "product" "downloadUrl"
+fi
+
 cat product.json
 # }}}
 
@@ -144,7 +166,7 @@ echo "ORG_NAME=\"${ORG_NAME}\""
 echo "TUNNEL_APP_NAME=\"${TUNNEL_APP_NAME}\""
 
 if [[ "${DISABLE_UPDATE}" == "yes" ]]; then
-  mv ../patches/00-update-disable.patch.yet ../patches/00-update-disable.patch
+  apply_patch ../patches/00-update-disable.patch.yet
 fi
 
 for file in ../patches/*.json; do
@@ -180,6 +202,14 @@ for file in ../patches/user/*.patch; do
     apply_patch "${file}"
   fi
 done
+
+if [[ "${OS_NAME}" == "osx" && "${VSCODE_QUALITY}" == "stable" && "${APP_NAME}" == "Frederic" ]]; then
+  for file in ../patches/frederic/*.patch; do
+    if [[ -f "${file}" ]]; then
+      apply_patch "${file}"
+    fi
+  done
+fi
 # }}}
 
 set -x
