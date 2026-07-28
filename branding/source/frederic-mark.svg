@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Frederic in-app mark source. It uses the same original lowercase f as the app icon. -->
+<!-- Frederic in-app mark source. Canonical geometry is validated by the generator check mode. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <g transform="translate(0 -28)">
-    <path fill="#237BFF" d="M594 224c-126 0-206 84-206 218v74H310c-28 0-50 22-50 50s22 50 50 50h78v184c0 31 25 56 56 56s56-25 56-56V616h122c28 0 50-22 50-50s-22-50-50-50H500v-74c0-70 35-106 94-106 23 0 44 5 64 14 28 13 61 1 74-27s1-61-27-74c-35-17-72-25-111-25Z"/>
-  </g>
+  <path fill="none" stroke="#237BFF" stroke-width="120.220" stroke-linecap="round" stroke-linejoin="round" d="M474.850 780.820V466.080C474.850 345.860 595.070 225.640 669.370 299.940"/>
+  <path fill="none" stroke="#237BFF" stroke-width="120.220" stroke-linecap="round" d="M354.630 540.380H669.370"/>
 </svg>
